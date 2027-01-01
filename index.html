@@ -76,11 +76,13 @@
     'analytics_storage': 'denied', 'wait_for_update': 500
   });
   (function(){
+    if (typeof window.__tcfapi === 'function') return;
     var KEY='cookieConsent', saved=localStorage.getItem(KEY);
     function apply(g){ gtag('consent','update',{ad_storage:g?'granted':'denied',ad_user_data:g?'granted':'denied',ad_personalization:g?'granted':'denied',analytics_storage:g?'granted':'denied'}); }
     if (saved==='granted') { apply(true); }
     else if (saved!=='denied') {
       document.addEventListener('DOMContentLoaded', function(){
+        if (typeof window.__tcfapi === 'function') return;
         var b=document.createElement('div');
         b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#242220;color:#F6F4EF;padding:14px 18px;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #3E3A35;box-shadow:0 -2px 12px rgba(0,0,0,.25);';
         b.innerHTML='<span style="flex:1;min-width:240px;">This site uses cookies for analytics and to show ads. · Diese Website nutzt Cookies für Statistik und Werbung.</span><span style="display:flex;gap:8px;flex-shrink:0;"><button id="cc-reject" style="background:transparent;border:1px solid #8B8378;color:#F6F4EF;padding:12px 16px;min-height:44px;border-radius:6px;cursor:pointer;">Essential only · Nur essenziell</button><button id="cc-accept" style="background:#C6A154;border:none;color:#171512;padding:12px 16px;min-height:44px;border-radius:6px;cursor:pointer;font-weight:600;">Accept · Akzeptieren</button></span>';
@@ -233,16 +235,6 @@
     margin:0 auto;
     text-wrap:balance;
   }
-
-  .ad-slot{
-    max-width:920px; margin:28px auto; padding:14px 20px;
-    border:1.5px dashed var(--border); border-radius:var(--radius);
-    background:var(--surface-2); min-height:90px;
-    display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
-  }
-  .ad-slot.in-content{ min-height:110px; }
-  .ad-slot ins.adsbygoogle{ width:100%; }
 
   .tool-card{
     background:var(--surface); border:1px solid var(--border); border-radius:20px;
@@ -603,6 +595,7 @@
         <a href="https://junpingkoch-web.github.io/contact.html" target="_blank" rel="noopener">Contact</a>
         <a href="https://junpingkoch-web.github.io/privacy.html" target="_blank" rel="noopener">Privacy</a>
         <a href="https://junpingkoch-web.github.io/terms.html" target="_blank" rel="noopener">Terms</a>
+        <a href="https://junpingkoch-web.github.io/impressum.html" target="_blank" rel="noopener">Impressum</a>
       </nav>
     </footer>
   </main>
@@ -821,9 +814,6 @@
     zh:{
       langBtnLabel:'',
       tagline:'你的生肖遇见你的星座——好玩又好看，几秒钟就能算出来。',
-      adTop:'广告位（顶部横幅）· AdSense 展示位置', adSize:'推荐尺寸：728×90 / 自适应',
-      adMid:'广告位（内容中）· AdSense 展示位置', adMidSize:'建议放在结果和说明之间，自适应 / 336×280',
-      adBottom:'广告位（底部横幅）· AdSense 展示位置', adBottomSize:'推荐尺寸：728×90 / 自适应，页脚之前',
       wheelCaption:'内圈：12 个中国生肖 · 外圈：12 个西方星座',
       legendHeading:'1900–2027 年出生年份一览',
       birthdateHeading:'你的出生日期',
@@ -886,9 +876,6 @@
     de:{
       langBtnLabel:'🌐 EN',
       tagline:'Dein chinesisches Tierkreiszeichen trifft dein Sternzeichen — verspielt, hübsch und in Sekunden berechnet.',
-      adTop:'Anzeige (Banner oben) · Platz für AdSense', adSize:'Empfohlene Größe: 728×90 / responsive',
-      adMid:'Anzeige (im Inhalt) · Platz für AdSense', adMidSize:'Empfohlen zwischen Ergebnis und Erklärung, responsive / 336×280',
-      adBottom:'Anzeige (Banner unten) · Platz für AdSense', adBottomSize:'Empfohlene Größe: 728×90 / responsive, vor dem Footer',
       wheelCaption:'Innen: die 12 chinesischen Tierkreiszeichen · Außen: die 12 Sternzeichen',
       legendHeading:'Geburtsjahre 1900–2027 auf einen Blick',
       birthdateHeading:'Dein Geburtsdatum',
@@ -951,9 +938,6 @@
     en:{
       langBtnLabel:'🌐 DE',
       tagline:'Where your Chinese zodiac meets your star sign — playful, pretty and calculated in seconds.',
-      adTop:'Ad slot (top banner) · Space for AdSense', adSize:'Recommended size: 728×90 / responsive',
-      adMid:'Ad slot (in-content) · Space for AdSense', adMidSize:'Best placed between the result and the explanation, responsive / 336×280',
-      adBottom:'Ad slot (bottom banner) · Space for AdSense', adBottomSize:'Recommended size: 728×90 / responsive, before the footer',
       wheelCaption:'Inside: the 12 Chinese zodiac animals · Outside: the 12 star signs',
       legendHeading:'Birth years 1900–2027 at a glance',
       birthdateHeading:'Your Date of Birth',
